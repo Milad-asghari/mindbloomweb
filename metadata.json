@@ -1,0 +1,6 @@
+{
+  "name": "MindBloom",
+  "description": "An evidence-based sanctuary for anxiety, depression, and social anxiety support featuring natural voice-guided audio, CBT worksheets, graded exposure planning, editorial stories, and an admin publishing studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

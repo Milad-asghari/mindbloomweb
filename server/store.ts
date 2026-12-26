@@ -30,7 +30,9 @@ export interface PersistedStore {
   messages: Record<string, ChatMessage[]>;
 }
 
-export const DATA_DIR = path.resolve(process.cwd(), 'data');
+export const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'mindbloom-data')
+  : path.resolve(process.cwd(), 'data');
 export const STORE_PATH = path.join(DATA_DIR, 'mindbloom-store.json');
 export const AUDIO_CACHE_DIR = path.join(DATA_DIR, 'audio-cache');
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');

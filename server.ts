@@ -4,7 +4,6 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
-import { createServer as createViteServer } from 'vite';
 import { VOICE_OPTIONS } from './src/constants.ts';
 import {
   AUDIO_CACHE_DIR,
@@ -1100,10 +1099,14 @@ app.delete('/api/admin/practices/:id', requireAdmin, (req, res) => {
   res.json({ ok: true, practices: store.practices });
 });
 
+export { app };
+export default app;
+
 async function start(): Promise<void> {
   loadStore();
 
   if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -1122,7 +1125,9 @@ async function start(): Promise<void> {
   });
 }
 
-start().catch((err) => {
-  console.error('Failed to start MindBloom server:', err);
-  process.exit(1);
-});
+if (!process.env.VERCEL) {
+  start().catch((err) => {
+    console.error('Failed to start MindBloom server:', err);
+    process.exit(1);
+  });
+}
